@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CITA PROGRAMADA PREMIUM</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    max-width:100%;
+    overflow-x:hidden;
+}
+
+body{
+    background:linear-gradient(135deg,#cfd9df,#e2ebf0);
+    font-family:'Poppins',sans-serif;
+    padding:20px;
+}
+
+/* FORMULARIO */
+
+.formulario{
+    width:420px;
+    max-width:100%;
+    margin:auto;
+    background:#ffffff;
+    padding:28px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.formulario h2{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:22px;
+    color:#000;
+    font-weight:900;
+}
+
+label{
+    display:block;
+    margin-top:16px;
+    font-size:18px;
+    font-weight:700;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    margin-top:6px;
+    border:2px solid #e4e4e4;
+    border-radius:14px;
+    font-size:17px;
+    transition:.3s;
+    font-family:'Poppins',sans-serif;
+}
+
+input:focus{
+    outline:none;
+    border-color:#000;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#000,#222);
+    color:#fff;
+    font-size:20px;
+    font-weight:900;
+    cursor:pointer;
+    transition:.3s;
+    font-family:'Poppins',sans-serif;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+/* TICKET OCULTO */
+
+#ticket{
+    position:absolute;
+    left:-99999px;
+    top:0;
+}
+
+/* TICKET */
+
+.ticket-box{
+    width:100%;
+    max-width:1400px;
+    background:#fff;
+    border-radius:45px;
+    overflow:hidden;
+    border:10px solid #000;
+    margin:auto;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+.top{
+    height:30px;
+    background:linear-gradient(90deg,#000,#444,#000);
+}
+
+.contenido{
+    padding:80px;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo img{
+    width:220px;
+}
+
+.titulo{
+    text-align:center;
+    font-size:85px;
+    font-weight:900;
+    line-height:1.2;
+    margin-bottom:30px;
+    color:#000;
+}
+
+.subtitulo{
+    text-align:center;
+    font-size:42px;
+    color:#666;
+    font-weight:800;
+    margin-bottom:55px;
+}
+
+.codigo{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.codigo span{
+    background:#000;
+    color:#fff;
+    padding:24px 55px;
+    border-radius:70px;
+    font-size:42px;
+    font-weight:900;
+}
+
+.bloque{
+    background:#f4f4f4;
+    padding:45px;
+    border-radius:35px;
+    margin-bottom:35px;
+}
+
+.bloque .label{
+    font-size:42px;
+    color:#555;
+    margin-bottom:20px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+.bloque .valor{
+    font-size:42px;
+    font-weight:900;
+    color:#000;
+    line-height:1.6;
+    word-break:break-word;
+}
+
+.prefijo{
+    font-size:42px;
+    color:#666;
+    margin-right:10px;
+    font-weight:900;
+}
+
+.mensaje{
+    margin-top:45px;
+    background:#fafafa;
+    border-left:14px solid #000;
+    padding:45px;
+    border-radius:35px;
+    font-size:42px;
+    line-height:1.8;
+    font-weight:900;
+}
+
+.coord{
+    margin-top:45px;
+    background:#f4f4f4;
+    padding:45px;
+    border-radius:35px;
+    font-size:42px;
+    line-height:1.9;
+    font-weight:900;
+}
+
+.ubicacion{
+    margin-top:45px;
+    background:#f4f4f4;
+    padding:45px;
+    border-radius:35px;
+}
+
+.ubicacion h3{
+    font-size:42px;
+    margin-bottom:25px;
+    font-weight:900;
+}
+
+.ubicacion p{
+    font-size:42px;
+    line-height:1.9;
+    font-weight:900;
+}
+
+.estado{
+    margin-top:50px;
+    text-align:center;
+}
+
+.estado span{
+    background:#000;
+    color:#fff;
+    padding:24px 55px;
+    border-radius:70px;
+    font-size:42px;
+    font-weight:900;
+}
+
+.final{
+    margin-top:55px;
+    text-align:center;
+    background:#000;
+    color:#fff;
+    padding:40px;
+    border-radius:35px;
+    font-size:42px;
+    font-weight:900;
+}
+
+.footer{
+    margin-top:55px;
+    text-align:center;
+    font-size:42px;
+    color:#666;
+    font-weight:800;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .formulario{
+        width:100%;
+        padding:22px;
+    }
+
+    .ticket-box{
+        border-radius:28px;
+        border:5px solid #000;
+    }
+
+    .contenido{
+        padding:30px;
+    }
+
+    .logo img{
+        width:120px;
+    }
+
+    .titulo{
+        font-size:52px;
+    }
+
+    .subtitulo{
+        font-size:28px;
+    }
+
+    .codigo span{
+        font-size:28px;
+        padding:18px 35px;
+    }
+
+    .bloque{
+        padding:28px;
+    }
+
+    .bloque .label{
+        font-size:30px;
+    }
+
+    .bloque .valor{
+        font-size:30px;
+    }
+
+    .prefijo{
+        font-size:30px;
+    }
+
+    .mensaje{
+        font-size:30px;
+        padding:28px;
+    }
+
+    .coord{
+        font-size:30px;
+        padding:28px;
+    }
+
+    .ubicacion{
+        padding:28px;
+    }
+
+    .ubicacion h3{
+        font-size:30px;
+    }
+
+    .ubicacion p{
+        font-size:30px;
+        line-height:1.7;
+    }
+
+    .estado span{
+        font-size:30px;
+        padding:18px 35px;
+    }
+
+    .final{
+        font-size:30px;
+        padding:28px;
+    }
+
+    .footer{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="formulario">
+
+<h2>📅 SISTEMA DE CITAS</h2>
+
+<label>Nombre del Cliente</label>
+<input type="text" id="cliente" placeholder="Ingrese el nombre">
+
+<label>Fecha</label>
+<input type="date" id="fecha">
+
+<label>Hora</label>
+<input type="time" id="hora" step="1">
+
+<button onclick="confirmarCita()">
+GENERAR CITA
+</button>
+
+</div>
+
+<!-- TICKET -->
+
+<div id="ticket">
+
+<div class="ticket-box">
+
+<div class="top"></div>
+
+<div class="contenido">
+
+<div class="logo">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+</div>
+
+<div class="titulo">
+CITA PROGRAMADA
+</div>
+
+<div class="subtitulo">
+CONFIRMACIÓN OFICIAL DE ATENCIÓN
+</div>
+
+<div class="codigo">
+<span id="codigoCita">
+CÓDIGO: CT-0000
+</span>
+</div>
+
+<div class="bloque">
+
+<div class="label">
+👤 CLIENTE
+</div>
+
+<div class="valor">
+
+<span class="prefijo">
+SR/SRA
+</span>
+
+<span id="tCliente">
+NOMBRE
+</span>
+
+</div>
+
+</div>
+
+<div class="bloque">
+
+<div class="label">
+🗓️ FECHA DE CITA PROGRAMADA
+</div>
+
+<div class="valor" id="tFecha">
+LUNES, 19 DE MAYO DEL 2026
+</div>
+
+</div>
+
+<div class="bloque">
+
+<div class="label">
+🕐 HORA DE ATENCIÓN
+</div>
+
+<div class="valor" id="tHora">
+07:30:00 PM
+</div>
+
+</div>
+
+<div class="mensaje">
+⚠️ PROCURE SER PUNTUAL E IR CON TODOS LOS REQUISITOS SOLICITADOS PARA EVITAR RETRASOS EN SU ATENCIÓN.
+</div>
+
+<div class="coord">
+
+👨🏻‍💻 COORDINADOR FINANCIERO<br><br>
+
+Ing. Hamilton Mosquera ☎️
+
+</div>
+
+<div class="ubicacion">
+
+<h3>📍 UBICACIÓN</h3>
+
+<p>
+Av. Amazonas y Joaquín Pinto E4-286<br>
+Edif. SALDAÑA PB 01<br>
+Quito Norte
+</p>
+
+</div>
+
+<div class="estado">
+
+<span>
+✅ CITA CONFIRMADA
+</span>
+
+</div>
+
+<div class="final">
+CONFIRMAR CON UN “OK” ‼️
+</div>
+
+<div class="footer">
+Gracias por confiar en nosotros
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function obtenerFechaTexto(fechaTexto){
+
+    const fecha = new Date(fechaTexto + "T00:00:00");
+
+    const dias = [
+        "DOMINGO",
+        "LUNES",
+        "MARTES",
+        "MIÉRCOLES",
+        "JUEVES",
+        "VIERNES",
+        "SÁBADO"
+    ];
+
+    const meses = [
+        "ENERO",
+        "FEBRERO",
+        "MARZO",
+        "ABRIL",
+        "MAYO",
+        "JUNIO",
+        "JULIO",
+        "AGOSTO",
+        "SEPTIEMBRE",
+        "OCTUBRE",
+        "NOVIEMBRE",
+        "DICIEMBRE"
+    ];
+
+    const diaSemana = dias[fecha.getDay()];
+    const dia = fecha.getDate();
+    const mes = meses[fecha.getMonth()];
+    const anio = fecha.getFullYear();
+
+    return diaSemana + ", " + dia + " DE " + mes + " DEL " + anio;
+
+}
+
+/* CONFIRMAR */
+
+function confirmarCita(){
+
+    const cliente =
+    document.getElementById("cliente").value;
+
+    const fecha =
+    document.getElementById("fecha").value;
+
+    const hora =
+    document.getElementById("hora").value;
+
+    if(cliente == "" || fecha == "" || hora == ""){
+
+        Swal.fire({
+            icon:'warning',
+            title:'Complete todos los campos',
+            confirmButtonColor:'#000'
+        });
+
+        return;
+
+    }
+
+    Swal.fire({
+        title:'¿Generar cita?',
+        html:'Se generará la cita de <b>' + cliente.toUpperCase() + '</b>',
+        icon:'question',
+        showCancelButton:true,
+        confirmButtonText:'Sí generar',
+        cancelButtonText:'Cancelar',
+        confirmButtonColor:'#000'
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            generarImagen();
+
+        }
+
+    });
+
+}
+
+/* GENERAR IMAGEN */
+
+function generarImagen(){
+
+    const cliente =
+    document.getElementById("cliente").value;
+
+    const fecha =
+    document.getElementById("fecha").value;
+
+    const hora =
+    document.getElementById("hora").value;
+
+    document.getElementById("tCliente").innerHTML =
+    cliente.toUpperCase();
+
+    document.getElementById("tFecha").innerHTML =
+    obtenerFechaTexto(fecha);
+
+    let partes = hora.split(":");
+
+    let h = parseInt(partes[0]);
+    let m = partes[1];
+    let s = partes[2] || "00";
+
+    let ampm = h >= 12 ? "PM" : "AM";
+
+    h = h % 12;
+    h = h ? h : 12;
+
+    let horaTexto =
+    h + ":" + m + ":" + s + " " + ampm;
+
+    document.getElementById("tHora").innerHTML =
+    horaTexto;
+
+    let codigo =
+    "CT-" + Math.floor(Math.random()*9000 + 1000);
+
+    document.getElementById("codigoCita").innerHTML =
+    "CÓDIGO: " + codigo;
+
+    const ticket =
+    document.getElementById("ticket");
+
+    html2canvas(ticket,{
+        scale:4,
+        useCORS:true,
+        backgroundColor:"#ffffff"
+    }).then(canvas=>{
+
+        const link =
+        document.createElement("a");
+
+        link.download =
+        "CITA_PROGRAMADA_" +
+        cliente.toUpperCase().replace(/\s+/g,"_") +
+        ".jpg";
+
+        link.href =
+        canvas.toDataURL("image/jpeg",1.0);
+
+        link.click();
+
+        Swal.fire({
+            icon:'success',
+            title:'Cita generada',
+            html:'La cita de <b>' + cliente.toUpperCase() + '</b> fue descargada correctamente',
+            confirmButtonColor:'#000'
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
